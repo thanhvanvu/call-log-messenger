@@ -37,8 +37,6 @@ const ChatLog = () => {
   const contentRef = useRef<HTMLDivElement>(null);
   const reactToPrintFn = useReactToPrint({
     contentRef,
-    documentTitle: "Call-logs",
-
     onAfterPrint: () => {
       setTriggerPrint(false);
     },
@@ -218,6 +216,7 @@ const ChatLog = () => {
                   <Button
                     danger
                     color="danger"
+                    className={!isShowModal ? "pdf-export-btn attention" : ""}
                     onClick={() => {
                       console.log(chatLogImages);
                       setIsShowModal(true);
@@ -228,17 +227,20 @@ const ChatLog = () => {
                   </Button>
                 </MobileView>
                 <BrowserView>
-                  <Button
-                    danger
-                    color="danger"
-                    onClick={() => {
-                      console.log(chatLogImages);
-                      setIsShowModal(true);
-                    }}
-                  >
-                    <SettingOutlined />
-                    {t("common.export-pdf.button")}
-                  </Button>
+                  <div className="pdf-btn-wrapper">
+                    <Button
+                      danger
+                      color="danger"
+                      onClick={() => {
+                        console.log(chatLogImages);
+                        setIsShowModal(true);
+                      }}
+                      className={!isShowModal ? "pdf-export-btn attention" : ""}
+                    >
+                      <SettingOutlined />
+                      {t("common.export-pdf.button")}
+                    </Button>
+                  </div>
                 </BrowserView>
               </div>
             </div>

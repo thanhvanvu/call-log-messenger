@@ -120,3 +120,33 @@ p {
     break-after: avoid;
   }
 }
+
+@keyframes bounceEvery3s {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  /* First bounce */
+  5% {
+    transform: translateY(-8px) scale(1.05);
+  }
+
+  10% {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Second smaller bounce */
+  15% {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  20% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pdf-export-btn.attention {
+  animation: bounceEvery3s 3s ease-in-out infinite;
+  transform-origin: center;
+}

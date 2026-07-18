@@ -29,26 +29,28 @@ const ChatLogExport = (props: IProps) => {
   return (
     <>
       <div className="w-[8.5in] mx-auto bg-white chatLogPrintPage" ref={contentRef}>
-        {chatLogPdfSetting?.title && (
-          <h1
-            className="text-xl font-bold text-center border"
-            style={{
-              backgroundColor: chatLogPdfSetting.backgroundColor,
-              color: chatLogPdfSetting.titleColor,
-            }}
-          >
-            {chatLogPdfSetting.titleContent}
-          </h1>
-        )}
+        <h1
+          className={`text-xl font-bold text-center border border-white`}
+          style={
+            chatLogPdfSetting?.title
+              ? {
+                  backgroundColor: chatLogPdfSetting.backgroundColor,
+                  color: chatLogPdfSetting.titleColor,
+                }
+              : undefined
+          }
+        >
+          {chatLogPdfSetting?.title && chatLogPdfSetting.titleContent
+            ? chatLogPdfSetting.titleContent
+            : ""}
+        </h1>
 
         {chatLogExport &&
           chatLogExport.length > 0 &&
           chatLogExport.map((pageChatLog: IChatLog[], index: number) => {
             return (
               <div
-                className={`grid grid-cols-3 justify-items-center gap-y-5  ${
-                  index >= 1 ? "pt-10" : "mt-4"
-                } `}
+                className={`grid grid-cols-3 gap-y-5  ${index >= 1 ? "pt-10" : "mt-4"} page-break `}
                 key={index}
               >
                 {pageChatLog.map((chatLog: IChatLog, index: number) => {

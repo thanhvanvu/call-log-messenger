@@ -122,7 +122,7 @@ function DataTable(props: IProps) {
           description={t("call-logs.delete-popConfirm-description")}
           onConfirm={() => {
             const filteredCallLogs = rawCallLogs.filter(
-              (callLog) => callLog?.timestamp_ms !== record.timestamp_ms
+              (callLog) => callLog?.timestamp_ms !== record.timestamp_ms,
             );
             setRawCallLogs(filteredCallLogs);
           }}
@@ -268,7 +268,7 @@ function DataTable(props: IProps) {
   const handleTableChange = (
     pagination: TablePaginationConfig,
     filters: Record<string, FilterValue | null>,
-    sorter: any
+    sorter: any,
   ) => {
     setFilteredInfo(filters);
     setSortedInfo(sorter as Sorts);
@@ -352,6 +352,7 @@ function DataTable(props: IProps) {
                   color="danger"
                   disabled={dataToShow && dataToShow.length > 0 === true ? false : true}
                   onClick={() => setIsShowPdfSetting(true)}
+                  className="pdf-export-btn attention"
                 >
                   <SettingOutlined />
                   {t("common.export-pdf.button")}
@@ -359,7 +360,12 @@ function DataTable(props: IProps) {
               </BrowserView>
 
               <MobileView>
-                <Button color="orange" variant="outlined" onClick={() => setIsShowPdfWarning(true)}>
+                <Button
+                  color="orange"
+                  variant="outlined"
+                  onClick={() => setIsShowPdfWarning(true)}
+                  className="pdf-export-btn attention"
+                >
                   <IoIosWarning className="text-[orange]" />
                   {t("common.export-pdf.button")}
                 </Button>

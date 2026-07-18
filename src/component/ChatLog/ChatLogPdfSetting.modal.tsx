@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import ChatLogExport from "./ChatLogExport";
 import { isMobile } from "react-device-detect";
 import ChatLogExportMobile from "./ChatLogExport.mobile";
+import { motion } from "framer-motion";
 import jsPDF from "jspdf"; // Ensure you have jsPDF installed
 
 interface IProps {
@@ -107,13 +108,7 @@ const ChatLogPdfSetting = (props: IProps) => {
         <Button key="back" onClick={() => setIsShowModal(false)}>
           {t("pdf-setting.cancel")}
         </Button>,
-        <Button
-          loading={isLoading}
-          key="submit"
-          type="primary"
-          danger
-          onClick={handleExportChatLog}
-        >
+        <Button loading={isLoading} key="submit" danger onClick={handleExportChatLog}>
           <FaFilePdf />
           Export Chat Log
         </Button>,

@@ -324,10 +324,10 @@ const PdfExport = (props: IProps) => {
                   isHideMissedCall === false
                     ? "call-logs-table-row-pdf missed-call-row"
                     : record?.call_duration !== "00:00:00" && highlightCallData?.successCall
-                    ? "call-logs-table-row-pdf success-call-row"
-                    : record?.call_duration === "00:00:00" && isHideMissedCall
-                    ? "hidden"
-                    : "call-logs-table-row-pdf "
+                      ? "call-logs-table-row-pdf success-call-row"
+                      : record?.call_duration === "00:00:00" && isHideMissedCall
+                        ? "hidden"
+                        : "call-logs-table-row-pdf "
                 }
               />
             </div>
